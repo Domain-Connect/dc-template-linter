@@ -258,11 +258,18 @@ func (conf *Conf) checkRecord(
 		})
 	}
 
-	if conf.mergeOrFail && (checkBareVariables(record.PointsTo) && checkBareVariables(record.Host)) {
+	if checkBareVariables(record.PointsTo) && checkBareVariables(record.Host) {
 		pointsTo := record.PointsTo
 		host := record.Host
 		exitVal |= conf.emit(rlog, internal.DCTL1040, func(e *zerolog.Event) *zerolog.Event {
 			return e.Str("pointsTo", pointsTo).Str("host", host)
+		})
+	}
+	if record.Type == "TXT" && (checkBareVariables(record.Data) && checkBareVariables(record.Host)) {
+		data := record.Data
+		host := record.Host
+		exitVal |= conf.emit(rlog, internal.DCTL1040, func(e *zerolog.Event) *zerolog.Event {
+			return e.Str("data", data).Str("host", host)
 		})
 	}
 

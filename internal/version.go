@@ -1,3 +1,3 @@
 package internal
 
-const ProjectVersion uint = 131
+const ProjectVersion uint = 132
